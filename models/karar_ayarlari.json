@@ -1,0 +1,83 @@
+{
+  "model_dosyasi": "models/karar_destek_modeli.joblib",
+  "model": "Random Forest + sigmoid (Platt) kalibrasyonu",
+  "rf_hiperparametreleri": {
+    "n_estimators": 200,
+    "min_samples_split": 20,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "max_depth": 30,
+    "class_weight": "balanced_subsample"
+  },
+  "karar_esigi": 0.3,
+  "risk_bantlari": {
+    "Düşük": [
+      0.0,
+      0.3
+    ],
+    "Orta": [
+      0.3,
+      0.6
+    ],
+    "Yüksek": [
+      0.6,
+      1.0
+    ]
+  },
+  "aksiyonlar": {
+    "Düşük": "Standart süreç. Ek bir işlem gerekmez.",
+    "Orta": "Varıştan önce hatırlatma ve teyit e-postası gönderin; esnek tarih değişikliği önerin.",
+    "Yüksek": "Misafiri telefonla arayıp teyit alın; ön ödeme/depozito talep etmeyi değerlendirin; kontrollü overbooking planlamasına dahil edin."
+  },
+  "test_performansi": {
+    "Accuracy": 0.759,
+    "Precision": 0.5607,
+    "Recall": 0.7083,
+    "Specificity": 0.7791,
+    "F1-Score": 0.6259,
+    "ROC-AUC": 0.8189,
+    "PR-AUC": 0.6719
+  },
+  "test_brier": 0.1465,
+  "risk_bandi_test": {
+    "Düşük": {
+      "rezervasyon_payi": 64.0,
+      "gercek_iptal_orani": 13.0
+    },
+    "Orta": {
+      "rezervasyon_payi": 19.0,
+      "gercek_iptal_orani": 41.4
+    },
+    "Yüksek": {
+      "rezervasyon_payi": 17.0,
+      "gercek_iptal_orani": 72.4
+    }
+  },
+  "genel_iptal_orani": 28.5,
+  "girdi_sutunlari": [
+    "hotel",
+    "lead_time",
+    "arrival_date_year",
+    "arrival_date_month",
+    "arrival_date_day_of_month",
+    "stays_in_weekend_nights",
+    "stays_in_week_nights",
+    "adults",
+    "children",
+    "babies",
+    "meal",
+    "market_segment",
+    "distribution_channel",
+    "is_repeated_guest",
+    "previous_cancellations",
+    "previous_bookings_not_canceled",
+    "reserved_room_type",
+    "deposit_type",
+    "agent",
+    "company",
+    "days_in_waiting_list",
+    "customer_type",
+    "adr",
+    "total_of_special_requests"
+  ]
+}

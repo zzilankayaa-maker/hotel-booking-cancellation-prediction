@@ -1,0 +1,6 @@
+# Model bu sürümlerle eğitilip kaydedildi; scikit-learn, numpy ve pandas sürümleri değişirse model dosyası açılmayabilir.
+streamlit
+scikit-learn==1.9.1
+numpy==2.5.3
+pandas==3.0.5
+joblib==1.6.0
